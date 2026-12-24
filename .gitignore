@@ -1,0 +1,13 @@
+# Prevent newly generated local state from being added.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+*.db
+mlruns/
+wandb/
+artifacts/
+output/
+.ipynb_checkpoints/

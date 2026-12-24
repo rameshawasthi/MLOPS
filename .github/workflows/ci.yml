@@ -1,0 +1,15 @@
+name: MLOps lab CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  source-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline source syntax tests
+        run: python3 -m unittest discover -s tests -v

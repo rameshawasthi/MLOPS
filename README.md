@@ -33,6 +33,14 @@ This diagram summarizes the individual exercises; it is not a tested production 
 - Some examples use a local MLflow tracking endpoint; ensure the tracking server and artifact storage are configured intentionally.
 - Weights & Biases logging can transmit information externally. Review repository configuration, credentials and data policies before enabling it.
 
+## Offline validation
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The [CI workflow](.github/workflows/ci.yml) parses the four primary Python scripts without importing ML libraries, accessing datasets or contacting tracking services. See [architecture and guardrails](docs/architecture.md). The ignore rules cover new local artifacts but do not rewrite previously tracked history.
+
 ## Engineering backlog
 
 Separate generated artifacts, local tracking databases and datasets from source control; add a reproducible dependency manifest, configuration examples and smoke tests. Document model evaluation and reproducibility before considering any deployment.
